@@ -1,7 +1,11 @@
 const mysql = require('mysql2/promise');
+const fs = require('fs');
 
 const ssl = process.env.DB_SSL === 'true'
-  ? { ca: (process.env.DB_SSL_CA || '').replace(/\\n/g, '\n'), rejectUnauthorized: true }
+  ? {
+      ca: fs.readFileSync(process.env.DB_SSL_CA, 'utf8'),
+      rejectUnauthorized: true
+    }
   : undefined;
 
 const pool = mysql.createPool({
