@@ -29,3 +29,26 @@ CREATE TABLE IF NOT EXISTS animais (
   CONSTRAINT fk_animal_categoria FOREIGN KEY (categoria_id)
     REFERENCES categorias(id) ON DELETE RESTRICT
 );
+
+CREATE TABLE IF NOT EXISTS funcionarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  cargo VARCHAR(80) NOT NULL,
+  email VARCHAR(150) NULL,
+  telefone VARCHAR(20) NULL,
+  data_admissao DATE NOT NULL,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS locais (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  tipo ENUM('lanchonete','bebedouro','banheiro','loja','entrada','outro') NOT NULL,
+  descricao TEXT NOT NULL,
+  localizacao VARCHAR(150) NOT NULL,
+  horario VARCHAR(60) NULL,
+  imagem VARCHAR(255) NULL,
+  mapa_x DECIMAL(5,2) NULL,
+  mapa_y DECIMAL(5,2) NULL,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

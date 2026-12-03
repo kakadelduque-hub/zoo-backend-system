@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<% const foto = animal.imagem ? '/images/animais/' + animal.imagem :
+'/images/animais/placeholder-animal.svg'; %>
+<a href="/catalogo?tipo=animais">&larr; Voltar ao catálogo</a>
+<article class="detalhe">
+<img src="<%= foto %>" alt="<%= animal.nome %>">
+<div>
+<h1><%= animal.nome %></h1>
+<p><em><%= animal.especie %></em></p>
+<ul class="ficha">
+<li><strong>Categoria:</strong> <%= animal.categoria %></li>
+<li><strong>Habitat:</strong> <%= animal.habitat %></li>
+<li><strong>Dieta:</strong> <%= animal.dieta %></li>
+</ul>
+<p><%= animal.descricao %></p>
+</div>
+</article>
+<%- include('../partials/footer') %>

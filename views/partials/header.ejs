@@ -1,0 +1,22 @@
+<header class="topo">
+<div class="container topo-conteudo">
+<a class="logo" href="/">Vida Selvagem Zoo</a>
+<nav>
+<a href="/">Início</a>
+<a href="/catalogo">Catálogo</a>
+<a href="/mapa">Mapa</a>
+<% if (usuario) { %>
+<% if (usuario.perfil === 'admin') { %><a href="/admin">Painel</a><%
+} %>
+<form action="/logout" method="post" class="form-inline">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<button type="submit" class="btn-link">Sair (<%= usuario.nome %>)
+</button>
+</form>
+<% } else { %>
+<a href="/login">Entrar</a>
+<a href="/cadastro">Cadastrar</a>
+<% } %>
+</nav>
+</div>
+</header>

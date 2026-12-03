@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<% const tipoLocal = TIPOS_LOCAL[local.tipo]; %>
+<a href="/catalogo">&larr; Voltar ao catálogo</a>
+<article class="detalhe">
+<% if (local.imagem) { %>
+<img src="/images/locais/<%= local.imagem %>" alt="<%= local.nome %>" data-placeholder="/images/locais/placeholder-local.svg">
+<% } else { %>
+<div class="cartao-icone cartao-icone-grande" aria-hidden="true"><%= tipoLocal.icone %></div>
+<% } %>
+<div>
+<h1><%= local.nome %></h1>
+<p><em><%= tipoLocal.rotulo %></em></p>
+<ul class="ficha">
+<li><strong>Onde fica:</strong> <%= local.localizacao %></li>
+<% if (local.horario) { %><li><strong>Horário:</strong> <%= local.horario %></li><% } %>
+</ul>
+<p><%= local.descricao %></p>
+<% if (local.mapa_x !== null && local.mapa_y !== null) { %>
+<p><a class="btn" href="/mapa#local-<%= local.id %>">Ver no mapa</a></p>
+<% } %>
+</div>
+</article>
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title><%= typeof titulo !== 'undefined' ? titulo : 'Vida Selvagem Zoo' %> | Vida Selvagem Zoo</title>
+
+    <link rel="stylesheet" href="/css/estilo.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+
+    <%- include('header') %>
+
+    <main class="container">
+
+        <% if (typeof flash !== 'undefined' && flash) { %>
+            <div class="alerta alerta-<%= flash.tipo %>" role="alert">
+                <%= flash.texto %>
+            </div>
+        <% } %>

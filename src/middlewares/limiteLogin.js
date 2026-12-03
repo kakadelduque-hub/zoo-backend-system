@@ -1,21 +1,34 @@
-const tentativas = new Map(); // ip -> { total, ate }
+const tentativas = new Map();
 const MAX = 5;
-const JANELA = 15 * 60 * 1000; // 15 minutos
+const JANELA_MS = 15 * 60 * 1000;
 
-exports.limiteLogin = (req, res, next) => {
+function registro(ip) {
   const agora = Date.now();
-  const reg = tentativas.get(req.ip);
-  if (reg && agora < reg.ate && reg.total >= MAX) {
-    return res.status(429).render('erro', { mensagem: 'Muitas tentativas. Aguarde 15 minutos.' });
+  const r = tentativas.get(ip);
+  if (!r || r.expira < agora) {
+    const novo = { falhas: 0, expira: agora + JANELA_MS };
+    tentativas.set(ip, novo);
+    return novo;
+  }
+  return r;
+}
+
+exports.limitar = (req, res, next) => {
+  if (registro(req.ip).falhas >= MAX) {
+    return res.status(429).render('erro', {
+      titulo: 'Muitas tentativas',
+      mensagem: 'Aguarde 15 minutos e tente de novo.',
+    });
   }
   next();
 };
 
-exports.registrarFalha = (ip) => {
-  const agora = Date.now();
-  const reg = tentativas.get(ip);
-  if (!reg || agora > reg.ate) tentativas.set(ip, { total: 1, ate: agora + JANELA });
-  else reg.total++;
-};
+exports.registrarFalha = (req) => { registro(req.ip).falhas += 1; };
 
-exports.limparFalhas = (ip) => tentativas.delete(ip);
+exports.limpar = (req) => { tentativas.delete(req.ip); };
+
+setInterval(() => {
+  const agora = Date.now();
+  for (const [ip, r] of tentativas) if (r.expira < agora)
+    tentativas.delete(ip);
+}, 10 * 60 * 1000).unref();

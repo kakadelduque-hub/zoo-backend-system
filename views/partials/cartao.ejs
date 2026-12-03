@@ -1,0 +1,25 @@
+
+<article class="cartao">
+    <a href="/animais/<%= a.id %>">
+        <% if (a.imagem) { %>
+            <img
+                src="/images/animais/<%= a.imagem %>"
+                alt="<%= a.nome %>"
+                loading="lazy"
+                data-placeholder="/images/animais/placeholder-animal.svg"
+            >
+        <% } else { %>
+            <img
+                src="/images/animais/placeholder-animal.svg"
+                alt="<%= a.nome %>"
+                loading="lazy"
+            >
+        <% } %>
+    </a>
+
+    <div class="cartao-corpo">
+        <h3><%= a.nome %></h3>
+        <p><em><%= a.especie %></em></p>
+        <p><%= a.categoria %></p>
+    </div>
+</article>

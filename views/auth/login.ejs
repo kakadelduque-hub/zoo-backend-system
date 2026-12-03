@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<h1>Entrar</h1>
+<%- include('../partials/erros') %>
+<form method="post" action="/login" class="formulario">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<label for="email">E-mail</label>
+<input id="email" type="email" name="email" value="<%= email %>" required
+maxlength="150" autocomplete="email">
+<label for="senha">Senha</label>
+<input id="senha" type="password" name="senha" required maxlength="72"
+autocomplete="current-password">
+<button type="submit" class="btn">Entrar</button>
+</form>
+<p>Ainda não tem conta? <a href="/cadastro">Cadastre-se</a>.</p>
+<%- include('../partials/footer') %>

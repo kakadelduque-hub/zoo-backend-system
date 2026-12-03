@@ -1,0 +1,64 @@
+
+<%- include('partials/head', { titulo: 'Mapa do zoo' }) %>
+
+<%
+    const noMapa = locais.filter(function (l) {
+        return l.mapa_x != null && l.mapa_y != null;
+    });
+%>
+
+<h1>Mapa do zoo</h1>
+
+<p>Toque em um ícone para ver os detalhes do local.</p>
+
+<div class="mapa">
+    <img
+        src="/images/animais/mapa-zoo.svg"
+        alt="Mapa do Vida Selvagem Zoo"
+    >
+
+    <% noMapa.forEach(function (l) { %>
+        <a
+            id="local-<%= l.id %>"
+            class="pino"
+            style="left: <%= Number(l.mapa_x) %>%; top: <%= Number(l.mapa_y) %>%"
+            href="/locais/<%= l.id %>"
+            title="<%= l.nome %>"
+            aria-label="<%= l.nome %>"
+        >
+            <span aria-hidden="true">
+                <%= (TIPOS_LOCAL[l.tipo] || TIPOS_LOCAL.outro).icone %>
+            </span>
+        </a>
+    <% }) %>
+</div>
+
+<h2>Legenda</h2>
+
+<% if (locais.length === 0) { %>
+
+    <p>Nenhum local cadastrado ainda.</p>
+
+<% } else { %>
+
+    <ul class="legenda">
+        <% locais.forEach(function (l) { %>
+            <li>
+                <span aria-hidden="true">
+                    <%= (TIPOS_LOCAL[l.tipo] || TIPOS_LOCAL.outro).icone %>
+                </span>
+
+                <a href="/locais/<%= l.id %>">
+                    <%= l.nome %>
+                </a>
+
+                — <%= l.localizacao %>
+
+                <%= l.horario ? ' (' + l.horario + ')' : '' %>
+            </li>
+        <% }) %>
+    </ul>
+
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<article class="cartao">
+<a href="/locais/<%= l.id %>">
+<% if (l.imagem) { %>
+<img src="/images/locais/<%= l.imagem %>" alt="<%= l.nome %>" loading="lazy" data-placeholder="/images/locais/placeholder-local.svg">
+<% } else { %>
+<div class="cartao-icone" aria-hidden="true"><%= TIPOS_LOCAL[l.tipo].icone %></div>
+<% } %>
+</a>
+<div class="cartao-corpo">
+<h3><%= l.nome %></h3>
+<p><em><%= TIPOS_LOCAL[l.tipo].rotulo %></em></p>
+<p><%= l.localizacao %></p>
+</div>
+</article>

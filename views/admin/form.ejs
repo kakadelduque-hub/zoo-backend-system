@@ -1,0 +1,34 @@
+<%- include('../partials/head') %>
+<h1><%= titulo %></h1>
+<%- include('_menu', { ativo: 'animais' }) %>
+<%- include('../partials/erros') %>
+<form method="post" action="<%= acao %>" class="formulario">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<label for="nome">Nome</label>
+<input id="nome" name="nome" value="<%= animal.nome || '' %>" required
+maxlength="100">
+<label for="especie">Espécie</label>
+<input id="especie" name="especie" value="<%= animal.especie || '' %>"
+required maxlength="150">
+<label for="categoria_id">Categoria</label>
+<select id="categoria_id" name="categoria_id" required>
+<% categorias.forEach(function (c) { %>
+<option value="<%= c.id %>" <%= Number(animal.categoria_id) === c.id ?
+'selected' : '' %>><%= c.nome %></option>
+<% }) %>
+</select>
+<label for="habitat">Habitat</label>
+<input id="habitat" name="habitat" value="<%= animal.habitat || '' %>"
+required maxlength="150">
+<label for="dieta">Dieta</label>
+<input id="dieta" name="dieta" value="<%= animal.dieta || '' %>" required
+maxlength="100">
+<label for="descricao">Descrição</label>
+<textarea id="descricao" name="descricao" rows="5" required
+maxlength="2000"><%= animal.descricao || '' %></textarea>
+<label for="imagem">Arquivo da imagem (ex.: leao.jpg)</label>
+<input id="imagem" name="imagem" value="<%= animal.imagem || '' %>"
+maxlength="255">
+<button type="submit" class="btn">Salvar</button>
+</form>
+<%- include('../partials/footer') %>

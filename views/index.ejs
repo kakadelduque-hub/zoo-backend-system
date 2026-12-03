@@ -1,0 +1,27 @@
+
+<%- include('partials/head', { titulo: 'Início' }) %>
+
+<section class="hero">
+    <h1>Bem-vindo ao Vida Selvagem Zoo</h1>
+    <p>Conheça os animais que vivem aqui e descubra de onde eles vêm.</p>
+    <a class="btn" href="/catalogo">Ver o catálogo</a>
+    <a class="btn btn-claro" href="/mapa">Mapa do zoo</a>
+</section>
+
+<h2>Em destaque</h2>
+
+<div class="grade">
+    <% if (typeof destaques !== 'undefined' && destaques.length > 0) { %>
+
+        <% destaques.forEach(function (a) { %>
+            <%- include('partials/cartao', { a: a }) %>
+        <% }) %>
+
+    <% } else { %>
+
+        <p>Nenhum animal em destaque no momento.</p>
+
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

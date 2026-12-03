@@ -1,0 +1,16 @@
+
+<%- include('partials/head', { titulo: typeof titulo !== 'undefined' ? titulo : 'Erro' }) %>
+
+<main class="container">
+    <section class="erro">
+        <h1><%= typeof titulo !== 'undefined' ? titulo : 'Ocorreu um erro' %></h1>
+
+        <p>
+            <%= typeof mensagem !== 'undefined' ? mensagem : 'Não foi possível realizar esta operação. Tente novamente.' %>
+        </p>
+
+        <a class="btn" href="/">Voltar ao início</a>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

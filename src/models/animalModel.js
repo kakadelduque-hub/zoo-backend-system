@@ -2,13 +2,19 @@ const pool = require('../config/db');
 
 const BASE = 'SELECT a.*, c.nome AS categoria FROM animais a JOIN categorias c ON c.id = a.categoria_id';
 
-exports.listar = async (busca) => {
+exports.listar = async (busca, categoriaId) => {
   let sql = BASE;
+  const where = [];
   const params = [];
   if (busca) {
-    sql += ' WHERE a.nome LIKE ? OR a.especie LIKE ?';
+    where.push('(a.nome LIKE ? OR a.especie LIKE ?)');
     params.push('%' + busca + '%', '%' + busca + '%');
   }
+  if (categoriaId) {
+    where.push('a.categoria_id = ?');
+    params.push(categoriaId);
+  }
+  if (where.length) sql += ' WHERE ' + where.join(' AND ');
   sql += ' ORDER BY a.nome';
   const [linhas] = await pool.query(sql, params);
   return linhas;

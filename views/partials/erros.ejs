@@ -1,0 +1,5 @@
+<% if (typeof erros !== 'undefined' && erros.length) { %>
+<ul class="alerta alerta-erro">
+<% erros.forEach(function (e) { %><li><%= e %></li><% }) %>
+</ul>
+<% } %>

@@ -1,0 +1,58 @@
+<%- include('../partials/head', { titulo: 'Catálogo' }) %>
+<%
+  const link = function (t) {
+    const p = new URLSearchParams();
+    if (t) p.set('tipo', t);
+    if (busca) p.set('busca', busca);
+    const s = p.toString();
+    return '/catalogo' + (s ? '?' + s : '');
+  };
+%>
+<h1>Catálogo do zoológico</h1>
+<p>Animais e tudo o que você encontra no parque: lanchonete, bebedouros, banheiros e mais.</p>
+
+<nav class="chips" aria-label="Filtrar por tipo">
+<a class="chip <%= tipo === '' ? 'ativo' : '' %>" href="<%= link('') %>">Tudo</a>
+<a class="chip <%= tipo === 'animais' ? 'ativo' : '' %>" href="<%= link('animais') %>">🦁 Animais</a>
+<% Object.entries(TIPOS_LOCAL).forEach(function ([chave, t]) { %>
+<a class="chip <%= tipo === chave ? 'ativo' : '' %>" href="<%= link(chave) %>"><%= t.icone %> <%= t.plural %></a>
+<% }) %>
+<a class="chip" href="/mapa">🗺️ Mapa do zoo</a>
+</nav>
+
+<form class="filtros" method="get" action="/catalogo">
+<% if (tipo) { %><input type="hidden" name="tipo" value="<%= tipo %>"><% } %>
+<input type="search" name="busca" value="<%= busca %>" placeholder="Buscar por nome" maxlength="100">
+<% if (tipo === 'animais') { %>
+<select name="categoria">
+<option value="">Todas as categorias</option>
+<% categorias.forEach(function (c) { %>
+<option value="<%= c.id %>" <%= c.id === categoriaId ? 'selected' : '' %>><%= c.nome %></option>
+<% }) %>
+</select>
+<% } %>
+<button type="submit" class="btn">Filtrar</button>
+</form>
+
+<% if (animais.length === 0 && locais.length === 0) { %>
+<p>Nenhum item encontrado.</p>
+<% } %>
+
+<% if (animais.length > 0) { %>
+<h2>Animais</h2>
+<div class="grade">
+<% animais.forEach(function (a) { %>
+<%- include('../partials/cartao', { a: a }) %>
+<% }) %>
+</div>
+<% } %>
+
+<% if (locais.length > 0) { %>
+<h2>No parque</h2>
+<div class="grade">
+<% locais.forEach(function (l) { %>
+<%- include('../partials/cartao-local', { l: l }) %>
+<% }) %>
+</div>
+<% } %>
+<%- include('../partials/footer') %>
